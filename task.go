@@ -8,10 +8,11 @@ import (
 type TaskStatus string
 
 const (
-	StatusPending    = "PENDING"
-	StatusProcessing = "PROCESSING"
-	StatusCompleted  = "COMPLETED"
-	StatusFailed     = "FAILED"
+	StatusPending    TaskStatus = "PENDING"
+	StatusQueued     TaskStatus = "QUEUED"
+	StatusProcessing TaskStatus = "PROCESSING"
+	StatusCompleted  TaskStatus = "COMPLETED"
+	StatusFailed     TaskStatus = "FAILED"
 )
 
 var (
@@ -19,6 +20,8 @@ var (
 	ErrTaskAlreadyHandled = errors.New("task already handled")
 	ErrInvaidInput        = errors.New("invalid input")
 	ErrInvalidTransition  = errors.New("invalid transition")
+	ErrQueueFull          = errors.New("task queue is full")
+	ErrPoolStopped        = errors.New("worker pool is stopped")
 )
 
 type URLInput struct {
@@ -41,4 +44,9 @@ type Task struct {
 	Errormsg  string
 	CreatedAt time.Time
 	UpdatedAt time.Time
+}
+
+func (t *Task) clone() *Task {
+	c := *t
+	return &c
 }

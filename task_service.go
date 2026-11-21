@@ -1,6 +1,9 @@
 package gosis1
 
+import "sync"
+
 type TaskService struct {
+	mu     sync.RWMutex
 	tasks  map[string]*Task
 	parser URLParser
 	nextId int
